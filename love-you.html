@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Love You 💕</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lato:wght@300;400&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose:    #E8336A;
+    --petal:   #F7A8C4;
+    --blush:   #FDE8F0;
+    --gold:    #F9D57A;
+    --leaf:    #6BAF6A;
+    --sky-top: #1a0a14;
+    --sky-bot: #5c1a3a;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 0%, #3d0a28 0%, #1a0a14 60%, #0d0509 100%);
+    font-family: 'Lato', sans-serif;
+  }
+
+  /* ── Canvas layer ── */
+  canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Center stage ── */
+  .stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+  }
+
+  .heart-icon {
+    font-size: clamp(3rem, 8vw, 5rem);
+    animation: heartbeat 1.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 18px #e8336a99);
+    margin-bottom: 1rem;
+    user-select: none;
+  }
+
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    14%      { transform: scale(1.18); }
+    28%      { transform: scale(1); }
+    42%      { transform: scale(1.1); }
+    70%      { transform: scale(1); }
+  }
+
+  .title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(2.6rem, 9vw, 6rem);
+    font-weight: 700;
+    color: #fff;
+    text-shadow:
+      0 0 30px #e8336a,
+      0 0 60px #e8336a88,
+      0 2px 4px #0008;
+    letter-spacing: 0.04em;
+    animation: glow 3s ease-in-out infinite alternate;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 20px #e8336a, 0 0 40px #e8336a66, 0 2px 4px #0008; }
+    to   { text-shadow: 0 0 40px #f7a8c4, 0 0 80px #e8336acc, 0 0 120px #e8336a44, 0 2px 4px #0008; }
+  }
+
+  .subtitle {
+    margin-top: 1.2rem;
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    color: #f7a8c4cc;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    animation: fadeUp 2s ease 0.8s both;
+  }
+
+  .name-line {
+    margin-top: 2rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 3.5vw, 2rem);
+    color: #f9d57a;
+    text-shadow: 0 0 20px #f9d57a88;
+    animation: fadeUp 2s ease 1.4s both;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .name-line:hover { transform: scale(1.05); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Name editor overlay ── */
+  .name-editor {
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .name-editor.open { opacity: 1; pointer-events: all; }
+  .name-editor form {
+    background: #1e0a18ee;
+    border: 1px solid #e8336a55;
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    box-shadow: 0 0 60px #e8336a44;
+  }
+  .name-editor label {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #f7a8c4;
+    font-size: 1.1rem;
+  }
+  .name-editor input {
+    background: #2e1020;
+    border: 1px solid #e8336a88;
+    border-radius: 8px;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    padding: 0.5rem 1rem;
+    outline: none;
+    width: 220px;
+    text-align: center;
+  }
+  .name-editor input:focus { border-color: #f7a8c4; box-shadow: 0 0 10px #e8336a44; }
+  .name-editor button {
+    background: linear-gradient(135deg, #e8336a, #c01250);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    padding: 0.55rem 1.8rem;
+    cursor: pointer;
+    transition: filter 0.2s;
+  }
+  .name-editor button:hover { filter: brightness(1.2); }
+
+  /* ── Hint ── */
+  .hint {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #f7a8c455;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    z-index: 10;
+    animation: fadeUp 2s ease 2s both;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="c"></canvas>
+
+<div class="stage">
+  <div class="heart-icon">🌸</div>
+  <div class="title">I Love You</div>
+  <div class="subtitle">with all my heart</div>
+  <div class="name-line" id="nameLine" title="Click to personalize">— for my dearest ✦</div>
+</div>
+
+<div class="name-editor" id="editor">
+  <form>
+    <label>Personalize this message ✨</label>
+    <input type="text" id="nameInput" maxlength="30" placeholder="Her name…" autocomplete="off">
+    <button type="submit">Update ❤</button>
+  </form>
+</div>
+
+<div class="hint">tap the name to personalize · flowers bloom for you</div>
+
+<script>
+/* ══════════════════════════════════════════
+   CANVAS FLOWER ANIMATION
+══════════════════════════════════════════ */
+const canvas = document.getElementById('c');
+const ctx    = canvas.getContext('2d');
+let W, H;
+
+function resize() {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+// ── Color palettes
+const PALETTES = [
+  ['#E8336A','#F7A8C4','#FDE8F0'],  // rose
+  ['#FF6FA8','#FFB3D0','#FFE0EE'],  // pink
+  ['#F9D57A','#FFE9A0','#FFF5D6'],  // gold
+  ['#B57BFF','#D4ABFF','#F0E0FF'],  // lavender
+  ['#FF8C61','#FFBEA0','#FFE4D5'],  // peach
+];
+
+// ── Particle pool
+const flowers = [];
+const sparkles = [];
+
+class Flower {
+  constructor(fromClick, cx, cy) {
+    this.reset(fromClick, cx, cy);
+  }
+  reset(fromClick, cx, cy) {
+    const pal = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+    this.x       = fromClick ? cx : Math.random() * W;
+    this.y       = fromClick ? cy : H + 40;
+    this.vx      = (Math.random() - 0.5) * (fromClick ? 4 : 1.2);
+    this.vy      = fromClick ? -(Math.random() * 4 + 2) : -(Math.random() * 1.5 + 0.4);
+    this.rot     = Math.random() * Math.PI * 2;
+    this.rotV    = (Math.random() - 0.5) * 0.04;
+    this.size    = fromClick ? Math.random() * 18 + 10 : Math.random() * 22 + 8;
+    this.targetSize = this.size;
+    this.size    = fromClick ? this.size : 0;
+    this.bloom   = 0;           // 0→1 bloom progress
+    this.bloomSpeed = Math.random() * 0.025 + 0.01;
+    this.petals  = Math.floor(Math.random() * 3) + 5; // 5-7
+    this.color1  = pal[0];
+    this.color2  = pal[1];
+    this.centerC = pal[2];
+    this.alpha   = 0;
+    this.life    = 0;
+    this.maxLife = Math.random() * 300 + 200;
+    this.sway    = Math.random() * Math.PI * 2;
+    this.swayAmp = Math.random() * 0.8 + 0.2;
+    this.swaySpd = Math.random() * 0.02 + 0.005;
+    this.dead    = false;
+  }
+
+  update() {
+    this.life++;
+    this.sway    += this.swaySpd;
+    this.vx      += Math.sin(this.sway) * this.swayAmp * 0.03;
+    this.x       += this.vx;
+    this.y       += this.vy;
+    this.rot     += this.rotV;
+    this.bloom    = Math.min(1, this.bloom + this.bloomSpeed);
+    this.alpha    = this.bloom < 0.3
+                    ? this.bloom / 0.3
+                    : this.life > this.maxLife * 0.7
+                      ? 1 - (this.life - this.maxLife * 0.7) / (this.maxLife * 0.3)
+                      : 1;
+    if (this.life > this.maxLife || this.y < -80 || this.x < -80 || this.x > W + 80)
+      this.dead = true;
+  }
+
+  draw() {
+    const r = this.targetSize * this.bloom;
+    if (r < 1) return;
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.rot);
+    ctx.globalAlpha = Math.max(0, Math.min(1, this.alpha));
+
+    // Petals
+    for (let i = 0; i < this.petals; i++) {
+      ctx.save();
+      ctx.rotate((Math.PI * 2 / this.petals) * i);
+      const grd = ctx.createRadialGradient(0, -r * 0.5, 0, 0, -r * 0.6, r * 0.85);
+      grd.addColorStop(0,   this.color2 + 'ff');
+      grd.addColorStop(0.6, this.color1 + 'dd');
+      grd.addColorStop(1,   this.color1 + '44');
+      ctx.fillStyle = grd;
+      ctx.beginPath();
+      ctx.ellipse(0, -r * 0.6, r * 0.28 * (0.7 + this.bloom * 0.3), r * 0.55, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Center
+    const cg = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 0.28);
+    cg.addColorStop(0, '#fff');
+    cg.addColorStop(0.4, this.centerC);
+    cg.addColorStop(1, this.color2 + '88');
+    ctx.fillStyle = cg;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.28, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Pollen dots
+    if (this.bloom > 0.8) {
+      for (let d = 0; d < 6; d++) {
+        const ang = (Math.PI * 2 / 6) * d + this.rot * 0.5;
+        const dr  = r * 0.18;
+        ctx.fillStyle = '#F9D57Aee';
+        ctx.beginPath();
+        ctx.arc(Math.cos(ang) * dr, Math.sin(ang) * dr, r * 0.04, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    ctx.restore();
+  }
+}
+
+class Sparkle {
+  constructor(x, y) {
+    this.x = x;
+    this.y = y;
+    this.vx = (Math.random() - 0.5) * 3;
+    this.vy = -(Math.random() * 3 + 1);
+    this.size = Math.random() * 3 + 1;
+    this.life = 0;
+    this.maxLife = Math.random() * 40 + 20;
+    this.color = ['#F9D57A','#F7A8C4','#fff','#FFB3D0'][Math.floor(Math.random()*4)];
+    this.dead = false;
+  }
+  update() {
+    this.life++;
+    this.x += this.vx;
+    this.y += this.vy;
+    this.vy += 0.05;
+    if (this.life > this.maxLife) this.dead = true;
+  }
+  draw() {
+    const a = 1 - this.life / this.maxLife;
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.fillStyle = this.color;
+    ctx.shadowColor = this.color;
+    ctx.shadowBlur = 6;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+// Initial flowers
+for (let i = 0; i < 28; i++) {
+  const f = new Flower();
+  f.life    = Math.random() * 180;  // stagger starts
+  f.y       = Math.random() * H;    // start mid-screen
+  f.bloom   = Math.random() * 0.9;
+  flowers.push(f);
+}
+
+let frame = 0;
+function loop() {
+  ctx.clearRect(0, 0, W, H);
+  frame++;
+
+  // Spawn new flowers from bottom
+  if (frame % 28 === 0 && flowers.filter(f=>!f.dead).length < 40)
+    flowers.push(new Flower());
+
+  // Sparkles ambient
+  if (frame % 6 === 0) {
+    sparkles.push(new Sparkle(Math.random() * W, Math.random() * H * 0.8));
+  }
+
+  // Update & draw
+  for (let i = flowers.length - 1; i >= 0; i--) {
+    flowers[i].update();
+    flowers[i].draw();
+    if (flowers[i].dead) flowers.splice(i, 1);
+  }
+  for (let i = sparkles.length - 1; i >= 0; i--) {
+    sparkles[i].update();
+    sparkles[i].draw();
+    if (sparkles[i].dead) sparkles.splice(i, 1);
+  }
+
+  requestAnimationFrame(loop);
+}
+loop();
+
+// Click to burst flowers
+canvas.style.pointerEvents = 'all';
+canvas.addEventListener('click', e => {
+  for (let i = 0; i < 8; i++)
+    flowers.push(new Flower(true, e.clientX, e.clientY));
+  for (let i = 0; i < 14; i++)
+    sparkles.push(new Sparkle(e.clientX, e.clientY));
+});
+
+/* ══════════════════════════════════════════
+   NAME EDITOR
+══════════════════════════════════════════ */
+const editor   = document.getElementById('editor');
+const nameLine = document.getElementById('nameLine');
+const nameInput = document.getElementById('nameInput');
+
+nameLine.addEventListener('click', e => {
+  e.stopPropagation();
+  editor.classList.add('open');
+  nameInput.value = '';
+  nameInput.focus();
+});
+
+editor.querySelector('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const val = nameInput.value.trim();
+  if (val) nameLine.textContent = `— for my dearest ${val} ✦`;
+  editor.classList.remove('open');
+  // Celebrate
+  for (let i = 0; i < 20; i++)
+    flowers.push(new Flower(true, W/2 + (Math.random()-0.5)*200, H/2 + (Math.random()-0.5)*100));
+  for (let i = 0; i < 30; i++)
+    sparkles.push(new Sparkle(W/2 + (Math.random()-0.5)*300, H/2));
+});
+
+editor.addEventListener('click', e => {
+  if (e.target === editor) editor.classList.remove('open');
+});
+
+// Prefers reduced motion
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('*').forEach(el => {
+    el.style.animationDuration = '0.001ms';
+    el.style.transitionDuration = '0.001ms';
+  });
+}
+</script>
+</body>
+</html>
